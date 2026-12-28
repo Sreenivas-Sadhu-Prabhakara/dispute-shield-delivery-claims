@@ -108,6 +108,26 @@ void main() {
       expect(replay(r).single.state, CaseState.sent);
     });
 
+    test('a correction after a part credit still says the distributor has the old version', () {
+      // Review fix: once a credit existed the state named only the money, so
+      // a corrected claim never sent read as "still owed" with no resend.
+      var r = withWorkedExample();
+      r = recordSent(r, 'DS-0001/v1', on: today, how: 'WhatsApp', now: at(1));
+      r = recordCredit(r, 'DS-0001/v1', number: 'CN-9', on: today, amountMinor: 90000, now: at(2));
+      r = recordClaim(r, corrected('DS-0001/v1'), at(3));
+      var c = replay(r).single;
+      expect(c.state, CaseState.partCredited);
+      expect(c.resendNeeded, isTrue);
+      expect(
+        c.stateLabel,
+        'Credited ₹900.00 of ₹917.43: ₹17.43 still owed. Corrected after sending: the distributor has an older version',
+      );
+      r = recordSent(r, 'DS-0001/v2', on: today, how: 'WhatsApp', now: at(4));
+      c = replay(r).single;
+      expect(c.resendNeeded, isFalse);
+      expect(c.stateLabel, 'Credited ₹900.00 of ₹917.43: ₹17.43 still owed');
+    });
+
     test('a part credit names what is still owed; only the full amount reads as credited', () {
       var r = withWorkedExample();
       r = recordCredit(r, 'DS-0001/v1', number: 'CN-9', on: today, amountMinor: 90000, now: at(1));

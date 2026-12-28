@@ -45,7 +45,7 @@ who lose short-supply and damage disputes because nothing was written down at th
 | --- | --- | --- |
 | India: the supplier may issue a credit note when goods are returned or found deficient. The claim asks for one; it is not one | CGST Act 2017 s.34(1); `lib/domain/document.dart`, claim screen | [CBIC tax information portal, s.34](https://taxinformation.cbic.gov.in/content/html/tax_repository/gst/acts/2017_CGST_act/active/chapter7/section34_v1.00.html), read 29 Dec 2026 |
 | India: credit note to be declared by 30 November after the end of the financial year of the supply, or the annual return date if earlier ("September" replaced from 1 Oct 2022, Finance Act 2022 s.102, Notification 18/2022-CT) | CGST Act s.34(2); `gstCreditNoteLimit` in `lib/domain/dates.dart` | same page, read 29 Dec 2026 |
-| India: from 1 Oct 2025 no reduction of the supplier's tax unless a registered recipient has reversed the matching input tax credit. Shown as a reminder on each Indian claim | CGST Act s.34(2) proviso (Finance (No. 7) Act 2025 s.126) | same page, read 29 Dec 2026 |
+| India: from 1 Oct 2025 no reduction of the supplier's tax unless a registered recipient has reversed the matching input tax credit. Shown as a reminder on each Indian claim | CGST Act s.34(2) proviso (Finance Act, 2025, No. 7 of 2025, s.126; in force 1 Oct 2025 by Notification 16/2025-Central Tax) | same page, read 29 Dec 2026 |
 | Philippines: no BIR rule is applied or cited. The VAT rate is typed from the invoice. *Check current rules* | — | Primary text not checked; secondary sources only |
 | Near-expiry window and claim window | user-typed per claim, from the distributor's own terms | None: distributor terms vary; the app ships no default |
 | Rounding: once per line, half away from zero, to a whole paisa or centavo; with a tax-inclusive rate, taxable = amount × 100 / (100 + rate) and tax is the remainder | `LineValue` in `lib/domain/claim.dart` | This tool's own convention, stated in the app |
@@ -85,8 +85,8 @@ kept in), `share_plus` (hands the claim to the user's own apps).
 The record and settings are in the app's own storage on the phone (shared preferences); photos
 are in the app's documents folder under `claim_photos/`. Only this app, and anyone who can unlock
 the phone and read app data or its backups, can read them. Nothing is sent anywhere; there is no
-account, server or sync between phones. Exported files are named by claim number only
-(`DS-0001-v1.csv`). Uninstalling the app deletes everything.
+account, server or sync between phones. The claim text and CSV leave the app only as text you copy or
+share; shared photos are named by their SHA-256, so no file name carries a personal detail. Uninstalling the app deletes everything.
 
 ## Scope and accuracy (what it does NOT do)
 

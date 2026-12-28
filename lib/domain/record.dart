@@ -205,6 +205,10 @@ class ClaimCase {
   bool get currentSent => sentOf(current.id).isNotEmpty;
   bool get earlierVersionSent => sent.any((s) => s.claimId != current.id);
 
+  /// The distributor was sent an older version and not this one, whatever
+  /// has been credited since.
+  bool get resendNeeded => earlierVersionSent && !currentSent;
+
   CaseState get state {
     if (credits.isNotEmpty) {
       if (outstanding == 0) return CaseState.credited;
@@ -217,7 +221,7 @@ class ClaimCase {
   /// A plain sentence; never "settled" unless the full amount is credited.
   String get stateLabel {
     final m = market;
-    return switch (state) {
+    final label = switch (state) {
       CaseState.prepared => 'Prepared, not marked as sent',
       CaseState.resendNeeded => 'Corrected after sending: the distributor has an older version',
       CaseState.sent => 'Marked as sent on ${sentOf(current.id).last.on.label}, no credit note yet',
@@ -226,6 +230,10 @@ class ClaimCase {
       CaseState.credited => 'Credited in full (${m.money(credited)})',
       CaseState.overCredited => 'Credited ${m.money(-outstanding)} more than claimed',
     };
+    // With a credit the state names the money; the resend must still show.
+    return state != CaseState.resendNeeded && resendNeeded
+        ? '$label. Corrected after sending: the distributor has an older version'
+        : label;
   }
 }
 

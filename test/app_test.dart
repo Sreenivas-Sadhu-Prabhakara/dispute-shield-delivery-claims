@@ -240,8 +240,14 @@ void main() {
     expect(find.text('Say why the claim is being corrected.'), findsOneWidget);
     await type(tester, 'Why is it being corrected?', 'Biscuits replaced on the next beat');
     await tap(tester, find.widgetWithText(FilledButton, 'Record the claim'));
-    await reveal(tester, find.text('Credited ₹900.00 of ₹917.43: ₹17.43 still owed'));
-    expect(find.text('Credited ₹900.00 of ₹917.43: ₹17.43 still owed'), findsOneWidget);
+    // Version 1 was sent and credited; version 2 was not sent yet.
+    const v2Label =
+        'Credited ₹900.00 of ₹917.43: ₹17.43 still owed. Corrected after sending: the distributor has an older version';
+    await reveal(tester, find.text(v2Label));
+    expect(find.text(v2Label), findsOneWidget);
+    final resend = find.text('The distributor has only an older version. Send this one and mark it as sent.');
+    await reveal(tester, resend);
+    expect(resend, findsOneWidget);
     await reveal(tester, find.textContaining('Version 1 (replaced)'));
     expect(find.textContaining('Version 1 (replaced)'), findsOneWidget);
     expect(store.chain.intact, isTrue);

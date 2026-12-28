@@ -46,7 +46,7 @@ class ClaimScreen extends StatelessWidget {
               m.money(c.outstanding.abs()),
               strong: true,
             ),
-            if (c.state == CaseState.resendNeeded)
+            if (c.resendNeeded)
               const Notice('The distributor has only an older version. Send this one and mark it as sent.', warn: true),
             if (m == Market.india) ...[
               Notice(
