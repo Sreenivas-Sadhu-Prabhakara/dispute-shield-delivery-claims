@@ -1,0 +1,25 @@
+name: dispute_shield
+description: "Dispute Shield: log a damaged, expired or short delivery with photos and batch detail, and prepare a priced claim for the distributor. Offline, on the phone. Part of Open MSME."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  crypto: ^3.0.6              # SHA-256 for the record's hash chain and photo fingerprints
+  shared_preferences: ^2.5.6  # keeps the claim record on the phone
+  image_picker: ^1.2.0        # camera photo of the damaged / expired / short goods
+  path_provider: ^2.1.5       # the app's own folder, where the photos are kept
+  share_plus: ^13.3.1         # hands the claim and its photos to the user's own apps
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

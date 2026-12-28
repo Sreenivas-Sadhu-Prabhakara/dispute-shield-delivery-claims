@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Dispute Shield: delivery claims with photo and batch evidence · Open MSME</title>
+<meta name="description" content="Free offline phone app for shops that receive FMCG deliveries: record short, damaged, expired or wrong goods at the door with photos and batch details, and prepare a claim priced at the rate the distributor billed.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Dispute Shield: delivery claims with photo and batch evidence">
+<meta property="og:description" content="Record what was wrong with a delivery while the goods are in front of you, price it from the invoice, and hand the distributor a claim with the batch, the dates and the photos in it.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">dispute shield</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Retail &amp; kirana · India + Philippines</div>
+      <h1>Dispute Shield: a delivery claim the distributor can check</h1>
+      <p class="lede">A carton arrives crushed, a biscuit batch is past its date, four packs of tea never came. By the next beat it is your word against the salesman&rsquo;s. Record it at the door, with the batch, the pack dates and a photo, and send a claim priced exactly as the distributor billed it.</p>
+      <div class="who">
+        <span class="pill">Shops receiving FMCG deliveries on a beat</span>
+        <span class="pill reg">On-device only</span>
+        <span class="pill reg">No account</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>For each product with a problem you record one line: <strong>short supplied</strong>, <strong>damaged</strong>, <strong>expired</strong>, <strong>near expiry</strong> or <strong>wrong item</strong>, with the quantity billed, the batch, the expiry or manufacture date, the rate from the invoice and a photo taken in the app.</p>
+        <ul>
+          <li><strong>Short is worked out, not typed:</strong> billed minus what you counted.</li>
+          <li><strong>Expired is judged from the dates.</strong> If the pack is still in date on the day it arrived, the app says so and will not let you call it expired. A month-only date (EXP 03/2027) counts as the last day of that month, so nothing is called expired early.</li>
+          <li><strong>Near expiry</strong> uses the window from <em>your distributor&rsquo;s</em> terms, which you type in. The app does not know or guess any distributor&rsquo;s policy.</li>
+          <li><strong>Priced at the billed rate.</strong> You type the rate per unit after discount and say whether it includes GST or VAT. There is no default: a rate that already includes tax is split, not taxed again. Each line shows taxable value and tax separately, and the claim totals them by tax rate, which is what a credit note shows.</li>
+          <li><strong>The same goods cannot be claimed twice.</strong> Lines for one product and batch (&ldquo;Shampoo 180ml&rdquo; and &ldquo;shampoo 180 ML&rdquo; are read as one) may not claim more units than were billed, and a second claim on the same invoice is pointed out.</li>
+        </ul>
+        <p>The claim is then <strong>recorded</strong>: it cannot be edited or deleted. A mistake is put right by a correction, which is a new version naming the one it replaces and why. Each entry in the record carries a SHA-256 fingerprint chained to the one before, and <em>Settings &rarr; Check the record</em> names the first entry that no longer matches. Each photo is kept under the SHA-256 of its file, which is printed on the claim, so the distributor can check that a photo they receive is the one recorded.</p>
+        <p>You share the claim from your own phone (WhatsApp, SMS, email) and then mark it as sent. When the credit note comes, you record its number and amount. A part credit shows exactly what is still owed; only the full amount reads as credited.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Kirana, sari-sari and general-store owners, and small chemists and stockists, who receive deliveries from FMCG distributors on a beat and lose short-supply and damage disputes because nothing was written down at the time.</p>
+
+        <h2>How a claim runs</h2>
+        <ol class="steps">
+          <li>In Settings, choose India or the Philippines, your shop name, and the near-expiry and claim windows from your distributor&rsquo;s terms.</li>
+          <li>Tap <em>New claim</em>. Type the distributor, the invoice number and date, and the day the goods arrived.</li>
+          <li>Add a line for each product with a problem. Take a photo of the goods. Read the line total and any warning.</li>
+          <li>Tap <em>Record the claim</em>. The phone clock stamps when it was recorded, separately from the delivery day you stated.</li>
+          <li>Share it, then mark it sent. Record each credit note as it arrives.</li>
+        </ol>
+
+        <h2>A worked example (made up)</h2>
+        <p>Every name, product and number here is invented to show the arithmetic. It is the same case the tests check, and the one run by hand through the app in a browser before release. An invoice dated 27 Dec 2026 is delivered on 28 Dec 2026.</p>
+        <ol>
+          <li><strong>Tea 250g, short:</strong> 24 billed, 20 arrived, so 4 short. Rate &#8377;112.50 excluding 5% GST. Taxable 4 &times; 112.50 = <strong>&#8377;450.00</strong>, GST 5% = <strong>&#8377;22.50</strong>.</li>
+          <li><strong>Shampoo 180ml, damaged:</strong> 3 of 12. Rate &#8377;148.31 <em>including</em> 18% GST. Amount 3 &times; 148.31 = &#8377;444.93. Taxable 444.93 &times; 100 &divide; 118 = 377.0593, rounded to <strong>&#8377;377.06</strong>; GST is the remainder, <strong>&#8377;67.87</strong>.</li>
+          <li><strong>Glucose biscuit 100g, expired:</strong> 6 of 48, batch GB0526, expiry 30 Nov 2026, so 28 days past on delivery. Rate &#8377;8.57 excluding 5%. Taxable 6 &times; 8.57 = <strong>&#8377;51.42</strong>, GST 2.571 rounded to <strong>&#8377;2.57</strong>.</li>
+        </ol>
+        <p>By rate: 18%, taxable &#8377;377.06 and GST &#8377;67.87; 5%, taxable &#8377;501.42 and GST &#8377;25.07. <strong>Total claimed &#8377;971.42</strong> (taxable &#8377;878.48 + GST &#8377;92.94).</p>
+        <p>Had the biscuit&rsquo;s pack read <em>EXP 01/2027</em>, the app would refuse &ldquo;Expired&rdquo;: it is good until 31 Jan 2027, 34 days after delivery. The distributor credits &#8377;900.00: the claim reads <em>&ldquo;Credited &#8377;900.00 of &#8377;971.42: &#8377;71.42 still owed&rdquo;</em>. If the salesman then replaces the biscuits and you correct the claim to drop that line, version 2 is &#8377;917.43 and &#8377;17.43 is still owed.</p>
+
+        <h2>The rules it shows</h2>
+        <p><strong>India, CGST Act 2017, section 34.</strong> When goods supplied are returned or found deficient, the <em>supplier</em> may issue a credit note (s.34(1)). It must declare the credit note by 30 November after the end of the financial year of the supply, or by its annual return date if earlier (s.34(2), &ldquo;September&rdquo; replaced by &ldquo;30th day of November&rdquo; from 1 Oct 2022). From 1 Oct 2025 the supplier cannot reduce its tax unless a registered recipient has reversed the matching input tax credit. The app shows that last date on each Indian claim and warns once it has passed. Source: the CBIC tax information portal, read 29 Dec 2026.</p>
+        <p><strong>Philippines.</strong> The app applies and cites no BIR rule. You type the VAT rate shown on the invoice (or 0 for a non-VAT supplier). Check current rules on credit memos with your bookkeeper.</p>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.44 or newer. Connect a phone or start an emulator, then:</p>
+<pre tabindex="0"><code>git clone https://github.com/sreenivas-sadhu-prabhakara/dispute-shield-delivery-claims.git
+cd dispute-shield-delivery-claims
+flutter pub get
+flutter run
+
+flutter test      # pricing, expiry, quantities, the record chain, storage, and the whole job through the UI
+flutter analyze</code></pre>
+
+        <h2>Related tools</h2>
+        <p>For expired and damaged stock found later on the shelf and claimed back from the company, see <a href="https://sreenivas-sadhu-prabhakara.github.io/market-return-expiry-claim-company/">Market Return &amp; Expiry Claim to Company</a>. For scheme and trade-discount claims, see <a href="https://sreenivas-sadhu-prabhakara.github.io/scheme-settle-trade-claim-tracker/">Scheme Settle</a>. For the cost of what arrived, see <a href="https://sreenivas-sadhu-prabhakara.github.io/marginmate-landed-cost/">MarginMate landed cost</a>.</p>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It does not make a distributor accept a claim, and it does not know any distributor&rsquo;s claim terms. The claim it prepares is in <strong>this tool&rsquo;s own working layout</strong>: no law prescribes a retailer&rsquo;s delivery claim, and it is not a GST credit note, a debit note or a tax invoice.</p>
+        <p>Times come from the phone&rsquo;s clock. A photo&rsquo;s fingerprint shows the photo was not changed after it was recorded; it does not prove when or where it was taken. The record is tamper-evident, not tamper-proof: an edit to the stored record is detected, not prevented.</p>
+        <p>It sends nothing itself. Sharing opens your own apps, and &ldquo;sent&rdquo; means you marked it so. Amounts are in whole paise or centavos, rounded once per line, half up.</p>
+        <p>Everything stays in the app&rsquo;s storage on one phone. There is no account, server, sync or backup, and the app makes no network calls. Anyone who can unlock the phone can open it.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
