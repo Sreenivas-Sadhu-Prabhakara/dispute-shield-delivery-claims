@@ -95,7 +95,8 @@ account, server or sync between phones. Exported files are named by claim number
 - It does not send anything. "Sent" means the user marked it sent.
 - Times come from the phone clock and can be wrong if the clock is wrong. A photo fingerprint shows
   the photo was not changed after recording, not when or where it was taken. Photos come from the
-  camera only, not the gallery.
+  camera only, not the gallery. A photo sent through an app that compresses images (for example as a
+  WhatsApp photo rather than a document) is a different file and its fingerprint will not match.
 - Tamper-evident, not tamper-proof: someone with the phone can rewrite the whole record and its
   hashes, but the fingerprint already printed on a sent claim then no longer matches.
 - Whole units only (pieces, packs, cases); no loose-weight quantities.

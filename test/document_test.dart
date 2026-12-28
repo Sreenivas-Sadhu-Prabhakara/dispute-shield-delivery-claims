@@ -61,4 +61,29 @@ void main() {
     expect(t, isNot(contains('CGST')));
     expect(claimCsv(pv).split('\n').first, contains('vat_PHP'));
   });
+
+  test('photo fingerprints are listed only when there are photos, with the compression caveat', () {
+    expect(claimText(v), isNot(contains('Photo fingerprints')));
+    final d = workedExample();
+    final withPhoto = ClaimDraft.fromJson({
+      ...d.toJson(),
+      'lines': [
+        d.lines[0].toJson(),
+        {
+          ...d.lines[1].toJson(),
+          'photos': [
+            {
+              'sha256': sha256OfBytes([1, 2, 3]),
+              'takenAt': '2026-12-28T04:45:00.000Z',
+            },
+          ],
+        },
+      ],
+    });
+    final pv = replay(recordClaim(const [], withPhoto, DateTime.utc(2026, 12, 28, 5))).single.current;
+    final t = claimText(pv);
+    expect(t, contains('  line 2: 039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81'));
+    expect(t, contains('will not match; ask for it as a document'));
+    expect('Photo: none taken'.allMatches(t).length, 1);
+  });
 }

@@ -276,7 +276,7 @@ class AboutScreen extends StatelessWidget {
           '• It does not send anything. Sharing opens your own apps; you mark a claim as sent.\n'
           '• It is not a GST credit note, debit note or tax invoice, and the claim layout is this tool\'s own, not a prescribed form.\n'
           '• It does not know any distributor\'s terms, and does not make a distributor accept a claim.\n'
-          '• Times come from the phone clock. A photo and its fingerprint show the photo was not changed afterwards, not when or where it was taken.\n'
+          '• Times come from the phone clock. A photo and its fingerprint show the photo was not changed afterwards, not when or where it was taken. Send photos as documents: a compressed photo no longer matches its fingerprint.\n'
           '• The record is tamper-evident, not tamper-proof: an edited record is detected, not prevented.\n'
           '• It does not sync between phones.',
         ),

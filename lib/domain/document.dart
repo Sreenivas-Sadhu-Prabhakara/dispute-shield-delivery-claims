@@ -101,16 +101,22 @@ String claimText(ClaimVersion v) {
     );
   }
   b.writeln();
-  b.writeln(
-    'Photos are identified by the SHA-256 of the file; the full fingerprints and the record fingerprint '
-    'below let anyone check that the photos and this claim were not changed after recording.',
-  );
-  for (var i = 0; i < d.lines.length; i++) {
-    for (final p in d.lines[i].photos) {
-      b.writeln('  line ${i + 1}: ${p.sha256}');
+  if (d.lines.any((l) => l.photos.isNotEmpty)) {
+    b.writeln(
+      'Photo fingerprints (SHA-256 of each photo file). Any SHA-256 tool run on a photo you receive '
+      'gives the same value if it is the file recorded. A photo sent through an app that compresses '
+      'images is a different file and will not match; ask for it as a document.',
+    );
+    for (var i = 0; i < d.lines.length; i++) {
+      for (final p in d.lines[i].photos) {
+        b.writeln('  line ${i + 1}: ${p.sha256}');
+      }
     }
   }
   b.writeln('Record fingerprint: ${v.fingerprint}');
+  b.writeln(
+    "(This claim's entry in the retailer's record. If that record is changed later, it no longer matches this value.)",
+  );
   b.writeln('Times shown are from the retailer\'s phone clock.');
   b.writeln(layoutNote);
   return b.toString();
